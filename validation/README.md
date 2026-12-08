@@ -63,8 +63,8 @@ project=/mnt/virtualSystemShare/GPU-workspace/pinna-research
 run=outputs/BezierPPM-torch-v1
 inputs=outputs/P0001-anatomical-nine-v1/Intermediates
 mkdir -p "$project/$run/src/bezierppm_torch" "$project/$run/validation"
-cp tools/bezierppm-torch/src/bezierppm_torch/*.py "$project/$run/src/bezierppm_torch/"
-cp tools/bezierppm-torch/validation/validate.py "$project/$run/validation/"
+cp src/bezierppm_torch/*.py "$project/$run/src/bezierppm_torch/"
+cp validation/validate.py "$project/$run/validation/"
 cd "$project"
 gpu-run timeout 240 env CUDA_VISIBLE_DEVICES= PYTHONPATH="$run/src" \
   toolchain/env/bin/python "$run/validation/validate.py" \
