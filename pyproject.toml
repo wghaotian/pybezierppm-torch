@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bezierppm-torch"
+version = "0.1.0"
+description = "Differentiable BezierPPM 3.0 pinna meshes from full rig parameters"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.1"]
+
+[project.scripts]
+bezierppm-mesh = "bezierppm_torch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
